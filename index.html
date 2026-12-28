@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanAlign and PanConvert</title>
+<meta name="description"
+  content="PanAlign and PanConvert: two tools in the UCSC Genome Browser for the human pangenome.">
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+  padding: 24px 16px 40px;
+}
+.page { max-width: 940px; margin: 0 auto; }
+h1 {
+  margin: 0;
+  padding: 10px 14px;
+  background: #eaca92;
+  color: #000;
+  font-size: 21px;
+  font-weight: 700;
+}
+.intro { margin: 16px 0 20px; }
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.tool {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+h2 {
+  margin: 0;
+  padding: 7px 14px;
+  background: #4c759c;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+.in {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+}
+.in p { margin: 0; }
+.pic { margin: 0; }
+.pic svg { display: block; width: 100%; height: auto; max-width: 400px; }
+.pic text { font-size: 13px; fill: #000; }
+.pic .asm { stroke: #99a7b5; stroke-width: 2; }
+.pic .hit { fill: #003a72; }
+.pic .band { fill: #cfe0f5; }
+a { color: #003a72; }
+a:hover { color: #8b1a1a; }
+a.button {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 8px 18px;
+  background: #0a2b6b;
+  border: 1px solid #0a2b6b;
+  border-radius: 3px;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+a.button:hover { background: #4c759c; border-color: #4c759c; color: #fff; }
+.links { margin: 22px 0 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>PanAlign and PanConvert</h1>
+  <p class="intro">Two tools in the UCSC Genome Browser for the human pangenome of the
+    Human Pangenome Reference Consortium (HPRC).</p>
+
+  <div class="tools">
+    <div class="tool">
+      <h2>PanAlign</h2>
+      <div class="in">
+        <p>Find a DNA sequence on every assembly of the pangenome at once.</p>
+        <figure class="pic">
+          <svg viewBox="0 0 320 128">
+            <rect class="hit" x="84" y="6" width="64" height="8"/>
+            <text x="156" y="15">your sequence</text>
+            <text x="0" y="50">GRCh38</text>
+            <line class="asm" x1="84" y1="46" x2="316" y2="46"/>
+            <rect class="hit" x="150" y="42" width="64" height="8"/>
+            <text x="0" y="74">CHM13</text>
+            <line class="asm" x1="84" y1="70" x2="316" y2="70"/>
+            <rect class="hit" x="176" y="66" width="64" height="8"/>
+            <text x="0" y="98">HG002</text>
+            <line class="asm" x1="84" y1="94" x2="316" y2="94"/>
+            <rect class="hit" x="132" y="90" width="64" height="8"/>
+            <text x="0" y="122">HG00097</text>
+            <line class="asm" x1="84" y1="118" x2="316" y2="118"/>
+          </svg>
+        </figure>
+        <p>Click <b>Load example</b> for a first search.</p>
+        <a class="button" target="_blank"
+          href="https://hgwdev-demo-seeskand.gi.ucsc.edu/cgi-bin/hgPangenome">Open PanAlign</a>
+      </div>
+    </div>
+
+    <div class="tool">
+      <h2>PanConvert</h2>
+      <div class="in">
+        <p>Convert a region from one assembly to any other assembly, or to all of them.</p>
+        <figure class="pic">
+          <svg viewBox="0 0 320 128">
+            <text x="150" y="18">your region</text>
+            <text x="0" y="38">GRCh38</text>
+            <line class="asm" x1="84" y1="34" x2="316" y2="34"/>
+            <rect class="hit" x="150" y="30" width="70" height="8"/>
+            <polygon class="band" points="150,38 220,38 246,58 176,58"/>
+            <text x="0" y="66">CHM13</text>
+            <line class="asm" x1="84" y1="62" x2="316" y2="62"/>
+            <rect class="hit" x="176" y="58" width="70" height="8"/>
+            <polygon class="band" points="176,66 246,66 176,86 132,86"/>
+            <text x="0" y="94">HG002</text>
+            <line class="asm" x1="84" y1="90" x2="316" y2="90"/>
+            <rect class="hit" x="132" y="86" width="44" height="8"/>
+            <polygon class="band" points="132,94 176,94 232,114 162,114"/>
+            <text x="0" y="122">HG00097</text>
+            <line class="asm" x1="84" y1="118" x2="316" y2="118"/>
+            <rect class="hit" x="162" y="114" width="70" height="8"/>
+          </svg>
+        </figure>
+        <p>Opens on an example region. For your own region, go to it in the
+          <a target="_blank"
+            href="https://hgwdev-demo-seeskand.gi.ucsc.edu/cgi-bin/hgTracks?db=hg38">Genome
+          Browser</a> and choose <b>View &rsaquo; In Pangenome (PanConvert)</b>.</p>
+        <a class="button" target="_blank"
+          href="https://hgwdev-demo-seeskand.gi.ucsc.edu/cgi-bin/hgPangenome?page=convert&amp;db=hg38&amp;position=chr1:109680000-109720000">Open
+          PanConvert</a>
+      </div>
+    </div>
+  </div>
+
+  <p class="links">
+    <a target="_blank"
+      href="https://hgwdev-demo-seeskand.gi.ucsc.edu/goldenPath/help/pangenome.html">Documentation</a> |
+    <a target="_blank"
+      href="https://github.com/parsaeskandar/kent/tree/master/src/hg/hgPangenome">Source code</a> |
+    <a target="_blank" href="https://humanpangenome.org/">HPRC</a> |
+    <a target="_blank" href="https://github.com/parsaeskandar">Contact</a>
+  </p>
+</div>
+</body>
+</html>
